@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Mattakokilā",
+  "description": "Interactive 3D tensegrity string instrument with physically modeled strings, hub-press chord morphing, and electromagnetic sustain.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #000000;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    background-color: #080a0c;
+    color: #ffffff;
+    color-scheme: dark;
+  }
+
+  /* Subtle theme-aware scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 9999px;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 113, 227, 0.5);
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(234, 184, 90, 0.5);
+  }
+}
+
+/* Custom hairline range input for physical controls */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+html.dark input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #0071e3;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark input[type="range"].studio-slider::-webkit-slider-thumb {
+  background: #eab85a;
+  border: 2px solid #0b1018;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider:focus-visible {
+  outline: none;
+}
+
+input[type="range"].studio-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.3);
+}
+
+html.dark input[type="range"].studio-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(234, 184, 90, 0.35);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+html.dark input[type="range"].studio-slider::-moz-range-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #0071e3;
+  border: 2px solid #ffffff;
+}
+
+html.dark input[type="range"].studio-slider::-moz-range-thumb {
+  background: #eab85a;
+  border: 2px solid #0b1018;
+}
+
+/* Larger touch target for range sliders on mobile/tablet touchscreens */
+@media (pointer: coarse) {
+  input[type="range"].studio-slider {
+    min-height: 28px;
+  }
+
+  input[type="range"].studio-slider::-webkit-slider-runnable-track {
+    height: 4px;
+  }
+
+  input[type="range"].studio-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -8px;
+  }
+
+  input[type="range"].studio-slider::-moz-range-track {
+    height: 4px;
+  }
+
+  input[type="range"].studio-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Clean hidden-scrollbar helper for horizontal swipe strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth phone rotation cue animation for mobile portrait tip */
+@keyframes phone-tilt {
+  0%, 20% {
+    transform: rotate(0deg);
+  }
+  55%, 80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-phone-tilt {
+  animation: phone-tilt 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-phone-tilt {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}
+
+/* Auto-advance progress bar for Circuits & CAD slideshow */
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-carousel-progress {
+  transform-origin: left center;
+  animation: carousel-progress 4s linear forwards;
+}
+
+/* Smooth Apple-grade page, hero, dock, and carousel transitions */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-wordmark {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -44%, 0) scale(0.95);
+    letter-spacing: 0.01em;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) scale(1);
+    letter-spacing: -0.04em;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dock-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes nav-underline-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes melody-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(234, 184, 90, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(234, 184, 90, 0.28);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-wordmark {
+  animation: hero-wordmark 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise {
+  animation: hero-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise-delay {
+  animation: hero-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.animate-dock-enter {
+  animation: dock-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.animate-nav-underline {
+  transform-origin: center;
+  animation: nav-underline-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-enter {
+  animation: slide-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-melody-breathe {
+  animation: melody-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-logo-spin {
+  animation: logo-spin 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-hero-wordmark,
+  .animate-hero-rise,
+  .animate-hero-rise-delay,
+  .animate-dock-enter,
+  .animate-nav-underline,
+  .animate-slide-enter,
+  .animate-melody-breathe,
+  .animate-carousel-progress,
+  .animate-logo-spin {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+}
